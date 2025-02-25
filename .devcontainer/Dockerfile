@@ -36,8 +36,8 @@ VOLUME /workspace
 EXPOSE 8888
 
 # Add alias for micromamba
-RUN echo 'alias conda="micromamba"' >> /etc/profile.d/conda.sh && \
-    echo 'alias mamba="micromamba"' >> /etc/profile.d/conda.sh
+RUN echo 'alias conda="micromamba"' >> /root/.bashrc && \
+    echo 'alias mamba="micromamba"' >> /root/.bashrc
 
 # Set default command
 CMD ["bash", "-c", "micromamba activate base && bash"]
