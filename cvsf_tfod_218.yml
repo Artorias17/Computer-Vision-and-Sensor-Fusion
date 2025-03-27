@@ -1,0 +1,45 @@
+name: base
+channels:
+  - conda-forge
+dependencies:
+  - avro-python3
+  - contextlib2
+  - cuda-toolkit
+  - cudnn
+  - cython
+  - gin-config
+  - google-api-python-client
+  - immutabledict
+  - ipykernel
+  - kaggle
+  - keras
+  - lvis
+  - lxml
+  - matplotlib
+  - nbconvert
+  - numpy
+  - oauth2client
+  - pandas
+  - pillow
+  - pip
+  - py-cpuinfo
+  - pycocotools
+  - pyparsing=2.4.7
+  - python=3.11
+  - sacrebleu<=2.2.0
+  - scipy
+  - sentencepiece
+  - seqeval
+  - six
+  - tensorflow-datasets
+  - tensorflow-gpu=2.18.0
+  - tensorflow-hub
+  - tf-keras
+  - pip:
+    - tensorflow-io==0.37.1
+    - tensorflow-model-optimization==0.8.0
+    - tensorflow-text==2.18.0
+    - tf-models-official==2.18.0
+    - tf-slim==1.1.0
+
+prefix: "/opt/conda"
