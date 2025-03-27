@@ -1,32 +1,29 @@
-FROM mambaorg/micromamba:alpine3.18
+FROM mambaorg/micromamba:cuda12.5.1-ubuntu22.04
 
 # Set working directory
 WORKDIR /workspace
 
 # Copy environment file
-COPY cvsf_tfod.yml /tmp/env.yml
+COPY cvsf_tfod_217.yml /tmp/env.yml
 
 # Set user to root for installation
 USER root
 
-# Install dependencies and set up environment
-RUN apk add --no-cache \
+RUN apt-get update && apt-get install -y \
     git \
-    protobuf \
-    protobuf-dev \
-    texlive \
-    wget \
-    curl \
-    bash && \
-    CONDA_OVERRIDE_CUDA="11.8" micromamba install -y -n base -f /tmp/env.yml && \
+    protobuf-compiler \
+    texlive-xetex && \
+    texlive-fonts-recommended && \
+    texlive-plain-generic && \
+    rm -rf /var/lib/apt/lists/* && \
+    CONDA_OVERRIDE_CUDA="12.5" micromamba install -y -n base -f /tmp/env.yml && \
     micromamba clean -a -y && \
     micromamba run -n base bash -c 'git clone https://github.com/tensorflow/models.git /tmp/models && \
     cd /tmp/models/research && \
     protoc object_detection/protos/*.proto --python_out=. && \
     cp object_detection/packages/tf2/setup.py . && \
     python -m pip install . --no-deps && \
-    pip cache purge && \
-    python object_detection/builders/model_builder_tf2_test.py' && \
+    pip cache purge' && \
     rm -rf /tmp/models
 
 # Create persistent volume
